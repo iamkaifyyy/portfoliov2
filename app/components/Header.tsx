@@ -1,0 +1,259 @@
+"use client";
+
+import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import {
+  LuInfinity,
+  LuMoon,
+  LuPrinter,
+  LuSearch,
+  LuSun,
+  LuVolume2,
+  LuVolumeX,
+} from "react-icons/lu";
+
+function playClickSound(ctx: AudioContext) {
+  if (ctx.state === "suspended") {
+    void ctx.resume();
+  }
+
+  const now = ctx.currentTime;
+
+  // Short pitched transient for a crisp tactile tick
+  const osc = ctx.createOscillator();
+  const oscGain = ctx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(1100, now);
+  osc.frequency.exponentialRampToValueAtTime(160, now + 0.028);
+
+  oscGain.gain.setValueAtTime(0.38, now);
+  oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+
+  osc.connect(oscGain);
+  oscGain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.035);
+
+  // Filtered noise burst for a punchy mechanical click edge
+  const sampleCount = Math.floor(ctx.sampleRate * 0.025);
+  const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+  const channel = buffer.getChannelData(0);
+  for (let i = 0; i < sampleCount; i++) {
+    channel[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.4));
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(2400, now);
+  filter.Q.setValueAtTime(1.0, now);
+
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.45, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+
+  noise.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(ctx.destination);
+  noise.start(now);
+}
+
+function HoverSwoosh() {
+  return (
+    <svg
+      className="ynz-swoosh pointer-events-none absolute -bottom-1 left-0 h-2 w-full overflow-visible text-current"
+      viewBox="0 0 120 12"
+      fill="none"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 8.5C36 2 84 2 118 7.5"
+        pathLength={100}
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export default function Header() {
+  const [isMuted, setIsMuted] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+  const isMutedRef = useRef(isMuted);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  useEffect(() => {
+    isMutedRef.current = isMuted;
+  }, [isMuted]);
+
+  const triggerClick = useCallback(() => {
+    if (isMutedRef.current) return;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as Window & { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioCtx();
+    }
+    playClickSound(audioCtxRef.current);
+  }, []);
+
+  useEffect(() => {
+    const handlePointerDown = () => {
+      triggerClick();
+    };
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [triggerClick]);
+
+  const toggleMute = () => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      isMutedRef.current = next;
+      if (!next) {
+        triggerClick();
+      }
+      return next;
+    });
+  };
+
+  const toggleDarkMode = (event: MouseEvent<HTMLButtonElement>) => {
+    const next = !isDark;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!document.startViewTransition || prefersReducedMotion) {
+      document.documentElement.classList.toggle("dark", next);
+      setIsDark(next);
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      flushSync(() => {
+        setIsDark(next);
+      });
+      document.documentElement.classList.toggle("dark", next);
+    });
+
+    void transition.ready.then(() => {
+      const clipPath = next
+        ? [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${maxRadius}px at ${x}px ${y}px)`,
+          ]
+        : [
+            `circle(${maxRadius}px at ${x}px ${y}px)`,
+            `circle(0px at ${x}px ${y}px)`,
+          ];
+
+      document.documentElement.animate(
+        { clipPath },
+        {
+          duration: 550,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+          pseudoElement: next
+            ? "::view-transition-new(root)"
+            : "::view-transition-old(root)",
+        }
+      );
+    });
+  };
+
+  const controlClass =
+    "ynz-link group relative inline-flex items-center justify-center pb-1 text-foreground";
+  const iconClass =
+    "h-4 w-4 transition-transform duration-300 ease-out group-hover:scale-110";
+
+  return (
+    <header className="flex items-center justify-between">
+      <a
+        href="https://ynzstudio.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ynz-link group relative inline-flex items-center gap-1.5 pb-1 text-base font-semibold tracking-tight text-foreground"
+      >
+        <LuInfinity className={iconClass} strokeWidth={2.1} aria-hidden="true" />
+        <span className="relative">
+          ynzstudio
+          <HoverSwoosh />
+        </span>
+      </a>
+
+      <nav
+        aria-label="Header controls"
+        className="flex items-center gap-4 text-foreground"
+      >
+        <button
+          type="button"
+          aria-label="Search"
+          title="Search"
+          className={controlClass}
+        >
+          <LuSearch className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+          <HoverSwoosh />
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={isMuted ? "Unmute" : "Mute"}
+          aria-pressed={isMuted}
+          title={isMuted ? "Unmute" : "Mute"}
+          className={controlClass}
+        >
+          {isMuted ? (
+            <LuVolumeX className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+          ) : (
+            <LuVolume2 className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+          )}
+          <HoverSwoosh />
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleDarkMode}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={isDark}
+          title={isDark ? "Light mode" : "Dark mode"}
+          className={controlClass}
+        >
+          {isDark ? (
+            <LuSun className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+          ) : (
+            <LuMoon className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+          )}
+          <HoverSwoosh />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => window.print()}
+          aria-label="Print"
+          title="Print"
+          className={controlClass}
+        >
+          <LuPrinter className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+          <HoverSwoosh />
+        </button>
+      </nav>
+    </header>
+  );
+}
