@@ -212,6 +212,7 @@ export default function SecretAgentSprite() {
   const shadowRef = useRef<HTMLDivElement | null>(null);
   const dustRef = useRef<HTMLDivElement | null>(null);
   const barrelRef = useRef<HTMLDivElement | null>(null);
+  const quoteRef = useRef<HTMLDivElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
 
   const [quote, setQuote] = useState<string | null>(null);
@@ -582,6 +583,19 @@ export default function SecretAgentSprite() {
 
       const floorY = getFloorY();
       const heightAboveFloor = Math.max(0, floorY - s.y);
+
+      const bubble = quoteRef.current;
+      if (bubble) {
+        const bw = bubble.offsetWidth || 140;
+        const centerX = s.x + SPRITE_W * 0.5;
+        const clampedCenter = Math.max(
+          bw * 0.5 + 10,
+          Math.min(window.innerWidth - bw * 0.5 - 10, centerX)
+        );
+        bubble.style.transform = `translateX(calc(-50% + ${(
+          clampedCenter - centerX
+        ).toFixed(1)}px))`;
+      }
 
       wrap.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(
         1
@@ -1366,7 +1380,11 @@ export default function SecretAgentSprite() {
         )}
 
         {quote && (
-          <div className="font-handwritten pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-neutral-300 bg-white px-2.5 py-0.5 text-base leading-tight font-semibold text-neutral-900 shadow-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100">
+          <div
+            ref={quoteRef}
+            className="font-handwritten pointer-events-none absolute -top-9 left-1/2 whitespace-nowrap rounded-md border border-neutral-300 bg-white px-2.5 py-0.5 text-base leading-tight font-semibold text-neutral-900 shadow-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+            style={{ transform: "translateX(-50%)" }}
+          >
             {quote}
           </div>
         )}

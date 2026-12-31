@@ -182,7 +182,7 @@ export default function Header() {
   };
 
   const controlClass =
-    "ynz-link group relative inline-flex items-center justify-center pb-1 text-foreground";
+    "ynz-link group relative inline-flex items-center justify-center p-1.5 -m-1.5 pb-1.5 text-foreground sm:p-1 sm:-m-1";
   const iconClass =
     "h-4 w-4 transition-transform duration-300 ease-out group-hover:scale-110";
 
@@ -207,7 +207,7 @@ export default function Header() {
 
       <nav
         aria-label="Header controls"
-        className="flex items-center gap-4 text-foreground"
+        className="flex items-center gap-3.5 text-foreground sm:gap-4"
       >
         <button
           type="button"

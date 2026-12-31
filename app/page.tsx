@@ -10,6 +10,7 @@ import {
   GitHubLogo,
   GmailLogo,
   LinkedInLogo,
+  ResumeLogo,
   XLogo,
 } from "./components/SocialIcons";
 import VisitorCount from "./components/VisitorCount";
@@ -43,20 +44,19 @@ const SOCIAL_LINKS = [
     iconClass: "h-5 w-5 shrink-0",
     accent: "#EA4335",
   },
+  {
+    label: "Resume",
+    href: "/resume.pdf",
+    icon: ResumeLogo,
+    iconClass: "h-5 w-5 shrink-0",
+    accent: "#4285F4",
+  },
 ];
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-clip bg-background p-6 text-foreground">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[140px] sm:h-[165px]"
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 52% 100% at 50% 0%, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.55) 32%, rgba(0,0,0,0.3) 64%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 52% 100% at 50% 0%, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.55) 32%, rgba(0,0,0,0.3) 64%, transparent 100%)",
-        }}
-      >
+    <main className="relative min-h-screen overflow-x-clip bg-background px-4 py-5 text-foreground sm:p-6">
+      <div className="ynz-ascii-arch pointer-events-none absolute inset-x-0 top-0 h-[125px] sm:h-[165px]">
         <GradientASCII
           colors={["#1e3fd8", "#38bdf8", "#a5d8ff", "#f6f8ff"]}
           shape="horizon"
@@ -84,12 +84,12 @@ export default function Home() {
 
       <Header />
 
-      <section className="relative z-10 mx-auto mt-28 max-w-2xl pb-16 sm:mt-36">
-        <div className="flex items-center gap-4 sm:gap-5">
+      <section className="relative z-10 mx-auto mt-20 max-w-2xl pb-32 sm:mt-32 sm:pb-28 lg:mt-36">
+        <div className="flex items-center gap-3.5 sm:gap-5">
           <div className="relative shrink-0">
             <a
               href="mailto:mkaifm728@gmail.com"
-              className="ynz-link font-handwritten absolute -top-5 -left-24 hidden -rotate-12 whitespace-nowrap text-xl font-semibold tracking-wide text-neutral-500 transition-colors hover:text-foreground sm:block lg:-top-6 lg:-left-[112px] lg:text-[22px] dark:text-neutral-400 dark:hover:text-white"
+              className="ynz-link font-handwritten absolute -top-6 -left-[112px] hidden -rotate-12 whitespace-nowrap text-[22px] font-semibold tracking-wide text-neutral-500 transition-colors hover:text-foreground lg:block dark:text-neutral-400 dark:hover:text-white"
             >
               HIRE ME
             </a>
@@ -100,10 +100,15 @@ export default function Home() {
               width={56}
               height={56}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 -left-14 hidden h-12 w-12 -translate-y-[38%] rotate-[12deg] scale-x-[-1] select-none opacity-65 sm:block lg:-left-[66px] lg:h-14 lg:w-14 dark:invert"
+              className="pointer-events-none absolute top-1/2 -left-[66px] hidden h-14 w-14 -translate-y-[38%] rotate-[12deg] scale-x-[-1] select-none opacity-65 lg:block dark:invert"
             />
 
-            <div className="ynz-flip-card ynz-link h-24 w-24 shrink-0 [perspective:1000px] sm:h-[104px] sm:w-[104px]">
+            <div
+              tabIndex={0}
+              role="img"
+              aria-label="Kaify profile photo — hover or tap to flip"
+              className="ynz-flip-card ynz-link h-20 w-20 shrink-0 [perspective:1000px] focus-visible:outline-none sm:h-[104px] sm:w-[104px]"
+            >
               <div className="ynz-flip-inner">
                 <div className="ynz-flip-face overflow-hidden rounded-2xl border-2 border-black bg-neutral-100 dark:bg-neutral-900">
                   <Image
@@ -111,7 +116,7 @@ export default function Home() {
                     alt="Kaify"
                     fill
                     priority
-                    sizes="(min-width: 640px) 104px, 96px"
+                    sizes="(min-width: 640px) 104px, 80px"
                     className="object-cover object-[center_45%]"
                   />
                 </div>
@@ -123,7 +128,7 @@ export default function Home() {
                     alt="Kaify hover artwork"
                     fill
                     unoptimized
-                    sizes="(min-width: 640px) 104px, 96px"
+                    sizes="(min-width: 640px) 104px, 80px"
                     className="object-cover"
                   />
                 </div>
@@ -132,7 +137,7 @@ export default function Home() {
           </div>
 
           <div className="min-w-0 flex-1">
-            <h1 className="flex items-center gap-2 font-serif text-4xl font-normal leading-none tracking-tight text-foreground sm:text-[42px]">
+            <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 font-serif text-[32px] font-normal leading-none tracking-tight text-foreground sm:text-[42px]">
               <span>Kaify</span>
               <svg
                 viewBox="0 0 22 22"
@@ -151,14 +156,21 @@ export default function Home() {
               </svg>
               <NeonName />
             </h1>
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
               <RotatingRole />
               <VisitorCount />
             </div>
           </div>
         </div>
 
-        <div className="mt-9 space-y-4 text-[15px] leading-[1.7] text-neutral-600 sm:text-base dark:text-neutral-400">
+        <a
+          href="mailto:mkaifm728@gmail.com"
+          className="ynz-link font-handwritten mt-4 inline-block text-lg font-semibold tracking-wide text-neutral-500 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-foreground lg:hidden dark:text-neutral-400 dark:decoration-neutral-700 dark:hover:text-white"
+        >
+          HIRE ME →
+        </a>
+
+        <div className="mt-5 space-y-4 text-[15px] leading-[1.7] text-neutral-600 sm:text-base lg:mt-9 dark:text-neutral-400">
           <p>
             I&apos;m a{" "}
             <strong className="font-semibold text-foreground">
@@ -198,14 +210,20 @@ export default function Home() {
             if you wish to connect with me
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-6">
             {SOCIAL_LINKS.map(({ label, href, icon: Icon, iconClass, accent }) => (
               <a
                 key={label}
                 href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
+                target={
+                  href.startsWith("http") || href.endsWith(".pdf")
+                    ? "_blank"
+                    : undefined
+                }
                 rel={
-                  href.startsWith("http") ? "noopener noreferrer" : undefined
+                  href.startsWith("http") || href.endsWith(".pdf")
+                    ? "noopener noreferrer"
+                    : undefined
                 }
                 className="ynz-link group relative inline-flex items-center gap-2 pb-1 text-sm font-medium text-neutral-700 transition-colors duration-200 hover:text-foreground dark:text-neutral-300 dark:hover:text-white"
               >
@@ -240,7 +258,7 @@ export default function Home() {
           </div>
         </div>
 
-        <hr className="mt-16 border-neutral-200 dark:border-neutral-800" />
+        <hr className="mt-12 border-neutral-200 sm:mt-16 dark:border-neutral-800" />
 
         <GitHubContributions />
       </section>

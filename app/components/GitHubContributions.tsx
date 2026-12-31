@@ -20,6 +20,7 @@ type HoveredCell = {
   day: ContributionDay;
   x: number;
   y: number;
+  cardWidth: number;
 };
 
 const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
@@ -150,7 +151,7 @@ export default function GitHubContributions() {
       <div className="relative rounded-xl border border-neutral-200/80 bg-neutral-50/60 p-3.5 sm:p-4 dark:border-neutral-800/80 dark:bg-neutral-950/60">
         <span
           aria-hidden="true"
-          className="font-handwritten pointer-events-none absolute -top-9 -right-[152px] hidden rotate-[8deg] select-none text-center text-2xl leading-[1.02] font-semibold tracking-wide text-neutral-500 lg:block lg:text-[28px] dark:text-neutral-400"
+          className="font-handwritten pointer-events-none absolute -top-9 -right-[134px] hidden rotate-[8deg] select-none text-center text-2xl leading-[1.02] font-semibold tracking-wide text-neutral-500 lg:block xl:-right-[152px] xl:text-[28px] dark:text-neutral-400"
         >
           my commits
           <br />
@@ -163,7 +164,7 @@ export default function GitHubContributions() {
           width={76}
           height={76}
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-16 hidden h-16 w-16 -translate-y-[28%] rotate-[12deg] select-none opacity-65 lg:-right-[84px] lg:block lg:h-[76px] lg:w-[76px] dark:invert"
+          className="pointer-events-none absolute top-1/2 -right-[74px] hidden h-[68px] w-[68px] -translate-y-[28%] rotate-[12deg] select-none opacity-65 lg:block xl:-right-[84px] xl:h-[76px] xl:w-[76px] dark:invert"
         />
 
         {error ? (
@@ -238,6 +239,7 @@ export default function GitHubContributions() {
                                   parentRect.left +
                                   cellRect.width / 2,
                                 y: cellRect.top - parentRect.top,
+                                cardWidth: parentRect.width,
                               });
                             }}
                             onMouseLeave={() => setHovered(null)}
@@ -255,6 +257,7 @@ export default function GitHubContributions() {
                                   parentRect.left +
                                   cellRect.width / 2,
                                 y: cellRect.top - parentRect.top,
+                                cardWidth: parentRect.width,
                               });
                             }}
                             onBlur={() => setHovered(null)}
@@ -281,13 +284,16 @@ export default function GitHubContributions() {
               <span>More</span>
             </div>
 
-            {/* Hover tooltip */}
+            {/* Hover tooltip — clamped dynamically to the card width on every device */}
             {hovered && (
               <div
                 role="tooltip"
                 className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md bg-neutral-900 px-2 py-1 text-[11px] font-medium text-white shadow-md dark:bg-neutral-100 dark:text-neutral-950"
                 style={{
-                  left: Math.min(Math.max(hovered.x, 76), 540),
+                  left: Math.min(
+                    Math.max(hovered.x, 96),
+                    Math.max(96, hovered.cardWidth - 96)
+                  ),
                   top: hovered.y - 6,
                 }}
               >

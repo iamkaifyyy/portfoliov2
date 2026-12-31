@@ -566,7 +566,7 @@ export default function GunbarrelScene({
       </div>
 
       {/* Subtle skip hint */}
-      <span className="pointer-events-none fixed right-5 bottom-5 font-mono text-[11px] tracking-widest text-white/60 uppercase">
+      <span className="pointer-events-none fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-widest text-white/60 uppercase sm:right-5 sm:text-[11px]">
         Click or Esc to skip
       </span>
     </div>

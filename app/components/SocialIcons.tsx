@@ -63,3 +63,18 @@ export function GmailLogo({ className }: IconProps) {
     </svg>
   );
 }
+
+export function ResumeLogo({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        fill="#4285F4"
+        d="M6 2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"
+      />
+      <path fill="#A1C2FA" d="M14.5 2 20 7.5h-4a1.5 1.5 0 0 1-1.5-1.5V2Z" />
+      <rect x="7.5" y="10.5" width="9" height="1.6" rx="0.8" fill="#FFFFFF" />
+      <rect x="7.5" y="13.7" width="9" height="1.6" rx="0.8" fill="#FFFFFF" />
+      <rect x="7.5" y="16.9" width="5.8" height="1.6" rx="0.8" fill="#FFFFFF" />
+    </svg>
+  );
+}
