@@ -445,10 +445,10 @@ export default function GunbarrelScene({
                 className="absolute inset-0 h-full w-full object-contain transition-opacity duration-100"
                 style={{ opacity: gunVisible ? 1 : 0 }}
               />
-              {/* Muzzle flash inside barrel */}
+              {/* Muzzle flash locked dead on suppressor tip */}
               {flash > 0.05 && (
                 <div
-                  className="absolute h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#ffffff_0%,#fde68a_35%,#f97316_68%,transparent_76%)]"
+                  className="absolute h-14 w-14 rounded-full bg-[radial-gradient(circle,#ffffff_0%,#fde68a_35%,#f97316_68%,transparent_76%)]"
                   style={{
                     left: "83.5%",
                     top: "75.5%",
