@@ -119,6 +119,9 @@ export default function Header() {
     setIsMuted((prev) => {
       const next = !prev;
       isMutedRef.current = next;
+      if (next && typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       if (!next) {
         triggerClick();
       }
