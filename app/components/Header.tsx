@@ -88,6 +88,7 @@ export default function Header() {
 
   useEffect(() => {
     isMutedRef.current = isMuted;
+    document.documentElement.dataset.muted = isMuted ? "true" : "false";
   }, [isMuted]);
 
   const triggerClick = useCallback(() => {
@@ -183,14 +184,18 @@ export default function Header() {
     "h-4 w-4 transition-transform duration-300 ease-out group-hover:scale-110";
 
   return (
-    <header className="flex items-center justify-between">
+    <header className="relative z-10 flex items-center justify-between text-foreground">
       <a
         href="https://ynzstudio.vercel.app"
         target="_blank"
         rel="noopener noreferrer"
         className="ynz-link group relative inline-flex items-center gap-1.5 pb-1 text-base font-semibold tracking-tight text-foreground"
       >
-        <LuInfinity className={iconClass} strokeWidth={2.1} aria-hidden="true" />
+        <LuInfinity
+          className="h-4 w-4 ynz-tire-spin transition-transform duration-200 ease-out"
+          strokeWidth={2.1}
+          aria-hidden="true"
+        />
         <span className="relative">
           ynzstudio
           <HoverSwoosh />
