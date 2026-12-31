@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import GunbarrelScene from "./GunbarrelScene";
 
 const SPRITE_H = 108;
 const SPRITE_W = 40; // 85x228 aspect ratio * 108px height
@@ -217,6 +218,8 @@ export default function SecretAgentSprite() {
   const [dragging, setDragging] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [glint, setGlint] = useState(false);
+  const [gunbarrelOpen, setGunbarrelOpen] = useState(false);
+  const gunbarrelOpenRef = useRef(false);
 
   const stateRef = useRef<{
     x: number;
@@ -432,8 +435,32 @@ export default function SecretAgentSprite() {
     glintTimerRef.current = window.setTimeout(() => setGlint(false), 900);
   }, []);
 
+  const openGunbarrel = useCallback(() => {
+    hasInteractedRef.current = true;
+    gunbarrelOpenRef.current = true;
+    setQuote(null);
+    stopSpeech();
+    setGunbarrelOpen(true);
+  }, []);
+
+  const closeGunbarrel = useCallback(() => {
+    gunbarrelOpenRef.current = false;
+    setGunbarrelOpen(false);
+    stopSpeech();
+  }, []);
+
+  const handleGunbarrelSpeak = useCallback(
+    (text: string) => speakQuote(text, 0),
+    [speakQuote]
+  );
+
   const startBondMove = useCallback(
     (move: BondMove, withSound: boolean) => {
+      if (move === "gunbarrel" && withSound) {
+        openGunbarrel();
+        return;
+      }
+
       const s = stateRef.current;
       const now = performance.now();
       s.mode = "settle";
@@ -516,7 +543,7 @@ export default function SecretAgentSprite() {
         }
       }
     },
-    [flashGlint, showQuote]
+    [flashGlint, openGunbarrel, showQuote]
   );
 
   useEffect(() => {
@@ -659,6 +686,11 @@ export default function SecretAgentSprite() {
       if (pausedForTab) return;
       const dt = Math.min(0.04, Math.max(0.001, (now - lastTime) * 0.001));
       lastTime = now;
+
+      if (gunbarrelOpenRef.current) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
 
       const floorY = getFloorY();
       const maxX = Math.max(12, window.innerWidth - SPRITE_W - 12);
@@ -982,7 +1014,9 @@ export default function SecretAgentSprite() {
           }
 
           if (now >= s.nextMoveAt) {
-            const pick = MOVE_ORDER[moveIdxRef.current % MOVE_ORDER.length];
+            // Skip full-screen gunbarrel during silent patrol
+            const patrolMoves: BondMove[] = ["coat", "pose", "dodge"];
+            const pick = patrolMoves[moveIdxRef.current % patrolMoves.length];
             moveIdxRef.current += 1;
             startBondMove(pick, false);
           }
@@ -1263,7 +1297,9 @@ export default function SecretAgentSprite() {
       <div
         ref={shadowRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-20 h-2.5 w-12 rounded-full bg-black/50 blur-[2px] dark:bg-white/25"
+        className={`pointer-events-none fixed top-0 left-0 z-20 h-2.5 w-12 rounded-full bg-black/50 blur-[2px] dark:bg-white/25 ${
+          gunbarrelOpen ? "opacity-0!" : ""
+        }`}
         style={{ opacity: 0.25 }}
       />
 
@@ -1298,7 +1334,16 @@ export default function SecretAgentSprite() {
         }}
         role="button"
         tabIndex={0}
+        onDoubleClick={(e) => {
+          e.preventDefault();
+          openGunbarrel();
+        }}
         onKeyDown={(e) => {
+          if (e.key === "g" || e.key === "G") {
+            e.preventDefault();
+            openGunbarrel();
+            return;
+          }
           if (e.key === "Enter" || e.key === " ") {
             hasInteractedRef.current = true;
             e.preventDefault();
@@ -1307,11 +1352,11 @@ export default function SecretAgentSprite() {
             startBondMove(next, true);
           }
         }}
-        aria-label="Interactive 007 secret agent sprite — click for gunbarrel shot, coat adjust, Bond pose, or tactical dodge; grab and drop anywhere"
-        title="Click for 007 moves, or grab & drop me!"
+        aria-label="Interactive 007 secret agent sprite — click for gunbarrel scene, coat adjust, Bond pose, or tactical dodge; double-click or press G for gunbarrel; grab and drop anywhere"
+        title="Click for 007 moves (gunbarrel, coat, pose, dodge), double-click for gunbarrel, or grab & drop!"
         className={`pointer-events-auto fixed top-0 left-0 z-30 select-none touch-none focus-visible:outline-none ${
           dragging ? "cursor-grabbing" : "cursor-grab"
-        }`}
+        } ${gunbarrelOpen ? "opacity-0 pointer-events-none" : ""}`}
         style={{ width: SPRITE_W, height: SPRITE_H }}
       >
         {hovering && !quote && !dragging && (
@@ -1434,6 +1479,12 @@ export default function SecretAgentSprite() {
           </div>
         </div>
       </div>
+
+      <GunbarrelScene
+        open={gunbarrelOpen}
+        onComplete={closeGunbarrel}
+        onSpeak={handleGunbarrelSpeak}
+      />
     </>
   );
 }

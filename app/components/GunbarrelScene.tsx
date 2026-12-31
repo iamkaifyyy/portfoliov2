@@ -10,32 +10,34 @@ type GunbarrelSceneProps = {
 
 type Phase = "track" | "aim" | "fire" | "wash" | "fade";
 
-function buildRiflingPaths(): string[] {
-  // Authentic curved spiral lands of a Maurice Binder-style gunbarrel (viewBox 0 0 1000 1000)
+const SVG_SIZE = 2600;
+const SVG_HALF = SVG_SIZE / 2;
+
+function buildRiflingPaths(innerR: number): string[] {
+  // Authentic curved spiral lands of a Maurice Binder-style gunbarrel
   const paths: string[] = [];
   const count = 16;
-  const innerR = 112;
-  const outerR = 760;
+  const outerR = 1350;
 
   for (let i = 0; i < count; i++) {
     const a0 = (i / count) * Math.PI * 2;
-    const twist = 0.72;
+    const twist = 0.78;
     const width = (Math.PI * 2) / (count * 2.15);
 
-    const x1 = 500 + Math.cos(a0) * innerR;
-    const y1 = 500 + Math.sin(a0) * innerR;
-    const c1x = 500 + Math.cos(a0 + twist * 0.45) * 320;
-    const c1y = 500 + Math.sin(a0 + twist * 0.45) * 320;
-    const x2 = 500 + Math.cos(a0 + twist) * outerR;
-    const y2 = 500 + Math.sin(a0 + twist) * outerR;
+    const x1 = SVG_HALF + Math.cos(a0) * innerR;
+    const y1 = SVG_HALF + Math.sin(a0) * innerR;
+    const c1x = SVG_HALF + Math.cos(a0 + twist * 0.45) * (innerR + 460);
+    const c1y = SVG_HALF + Math.sin(a0 + twist * 0.45) * (innerR + 460);
+    const x2 = SVG_HALF + Math.cos(a0 + twist) * outerR;
+    const y2 = SVG_HALF + Math.sin(a0 + twist) * outerR;
 
     const a1 = a0 + width;
-    const x3 = 500 + Math.cos(a1 + twist) * outerR;
-    const y3 = 500 + Math.sin(a1 + twist) * outerR;
-    const c2x = 500 + Math.cos(a1 + twist * 0.45) * 320;
-    const c2y = 500 + Math.sin(a1 + twist * 0.45) * 320;
-    const x4 = 500 + Math.cos(a1) * innerR;
-    const y4 = 500 + Math.sin(a1) * innerR;
+    const x3 = SVG_HALF + Math.cos(a1 + twist) * outerR;
+    const y3 = SVG_HALF + Math.sin(a1 + twist) * outerR;
+    const c2x = SVG_HALF + Math.cos(a1 + twist * 0.45) * (innerR + 460);
+    const c2y = SVG_HALF + Math.sin(a1 + twist * 0.45) * (innerR + 460);
+    const x4 = SVG_HALF + Math.cos(a1) * innerR;
+    const y4 = SVG_HALF + Math.sin(a1) * innerR;
 
     paths.push(
       `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${c1x.toFixed(1)} ${c1y.toFixed(
@@ -151,11 +153,38 @@ export default function GunbarrelScene({
   const [shake, setShake] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [flash, setFlash] = useState(0);
   const [walkAngle, setWalkAngle] = useState(0);
+  const [holeRadius, setHoleRadius] = useState(145);
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const riflingPaths = useMemo(() => buildRiflingPaths(), []);
+  const onCompleteRef = useRef(onComplete);
+  const onSpeakRef = useRef(onSpeak);
+  const riflingPaths = useMemo(
+    () => buildRiflingPaths(holeRadius),
+    [holeRadius]
+  );
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+    onSpeakRef.current = onSpeak;
+  }, [onComplete, onSpeak]);
 
   useEffect(() => {
     if (!open) return;
+
+    const resetFrame = window.requestAnimationFrame(() => {
+      setPhase("track");
+      setProgress(0);
+      setWashProgress(0);
+      setShake({ x: 0, y: 0 });
+      setFlash(0);
+      setWalkAngle(0);
+    });
+
+    const updateRadius = () => {
+      const m = Math.min(window.innerWidth, window.innerHeight);
+      setHoleRadius(Math.round(Math.min(180, Math.max(120, m * 0.2))));
+    };
+    updateRadius();
+    window.addEventListener("resize", updateRadius);
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -201,7 +230,7 @@ export default function GunbarrelScene({
         }
         setFlash((f) => Math.max(0, f - 0.04));
         if (elapsed >= totalDur) {
-          onComplete();
+          onCompleteRef.current();
           return;
         }
         rafId = window.requestAnimationFrame(tick);
@@ -258,7 +287,7 @@ export default function GunbarrelScene({
         setWashProgress(1 - Math.pow(1 - wp, 2.2));
         if (!spoke && elapsed >= 2550) {
           spoke = true;
-          onSpeak?.("The name's Bond. James Bond.");
+          onSpeakRef.current?.("The name's Bond. James Bond.");
         }
       } else if (elapsed < totalDur) {
         if (currentPhase !== "fade") {
@@ -266,7 +295,7 @@ export default function GunbarrelScene({
           setPhase("fade");
         }
       } else {
-        onComplete();
+        onCompleteRef.current();
         return;
       }
 
@@ -276,7 +305,7 @@ export default function GunbarrelScene({
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        onComplete();
+        onCompleteRef.current();
       }
     };
 
@@ -284,14 +313,16 @@ export default function GunbarrelScene({
     window.addEventListener("keydown", handleKey);
 
     return () => {
+      window.cancelAnimationFrame(resetFrame);
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("keydown", handleKey);
+      window.removeEventListener("resize", updateRadius);
       if (audioCtxRef.current) {
         void audioCtxRef.current.close();
         audioCtxRef.current = null;
       }
     };
-  }, [open, onComplete, onSpeak]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -301,6 +332,12 @@ export default function GunbarrelScene({
   const barrelRotate = phase === "track" ? -18 + progress * 18 : phase === "wash" || phase === "fade" ? washProgress * 22 : 0;
   const armAngle = phase === "aim" || phase === "fire" || phase === "wash" || phase === "fade" ? -88 : Math.sin(walkAngle * 0.1) * 10;
   const gunVisible = phase !== "track";
+
+  const spriteH = Math.round(holeRadius * 1.18);
+  const spriteW = Math.round(spriteH * (85 / 228));
+  const aimShiftX = phase === "track" ? 0 : -Math.round(holeRadius * 0.14);
+  const walkBobY =
+    phase === "track" ? -Math.abs(Math.sin(walkAngle * 0.14)) * 5 : 0;
 
   return (
     <div
@@ -321,22 +358,28 @@ export default function GunbarrelScene({
           )}px, 0)`,
         }}
       >
-        {/* Bright spotlight peephole */}
+        {/* Bright circular spotlight peephole — exact radius matched to SVG barrel */}
         <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#ffffff_0%,#f4f4f5_62%,#a1a1aa_100%)]"
+          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_50%_50%,#ffffff_0%,#f4f4f5_66%,#a1a1aa_100%)]"
           style={{
-            clipPath: `circle(122px at ${holeX}% ${holeY}%)`,
+            left: `${holeX}%`,
+            top: `${holeY}%`,
+            width: holeRadius * 2,
+            height: holeRadius * 2,
           }}
         />
 
-        {/* Iconic 007 sprite inside the spotlight barrel */}
+        {/* Iconic 007 sprite centered cleanly inside the spotlight barrel */}
         <div
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+          className="pointer-events-none absolute transition-[transform] duration-200 ease-out"
           style={{
             left: `${holeX}%`,
-            top: `${holeY + 1}%`,
-            width: 72,
-            height: 194,
+            top: `${holeY}%`,
+            width: spriteW,
+            height: spriteH,
+            transform: `translate(calc(-50% + ${aimShiftX}px), calc(-50% + ${walkBobY.toFixed(
+              1
+            )}px))`,
           }}
         >
           <div className="relative h-full w-full">
@@ -425,34 +468,37 @@ export default function GunbarrelScene({
           </div>
         </div>
 
-        {/* Spiral-rifled gunbarrel surround SVG */}
+        {/* Spiral-rifled gunbarrel surround SVG — locked pixel-for-pixel onto hole center */}
         <svg
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          width={SVG_SIZE}
+          height={SVG_SIZE}
+          viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`}
+          className="pointer-events-none absolute max-w-none"
           style={{
-            transform: `translate(${(holeX - 50) * 0.4}%, ${(holeY - 50) * 0.4}%) rotate(${barrelRotate.toFixed(1)}deg) scale(1.18)`,
+            left: `${holeX}%`,
+            top: `${holeY}%`,
+            transform: `translate(-50%, -50%) rotate(${barrelRotate.toFixed(1)}deg)`,
           }}
         >
           <defs>
             <mask id="ynz-barrel-hole">
-              <rect x="-200" y="-200" width="1400" height="1400" fill="white" />
-              <circle cx="500" cy="500" r="112" fill="black" />
+              <rect x="0" y="0" width={SVG_SIZE} height={SVG_SIZE} fill="white" />
+              <circle cx={SVG_HALF} cy={SVG_HALF} r={holeRadius} fill="black" />
             </mask>
-            <radialGradient id="ynz-barrel-metal" cx="50%" cy="50%" r="55%">
-              <stop offset="16%" stopColor="#e4e4e7" stopOpacity="0.95" />
-              <stop offset="32%" stopColor="#52525b" stopOpacity="0.95" />
-              <stop offset="68%" stopColor="#18181b" stopOpacity="0.98" />
+            <radialGradient id="ynz-barrel-metal" cx="50%" cy="50%" r="50%">
+              <stop offset="8%" stopColor="#e4e4e7" stopOpacity="0.96" />
+              <stop offset="22%" stopColor="#52525b" stopOpacity="0.96" />
+              <stop offset="56%" stopColor="#18181b" stopOpacity="0.98" />
               <stop offset="100%" stopColor="#09090b" stopOpacity="1" />
             </radialGradient>
           </defs>
 
           <g mask="url(#ynz-barrel-hole)">
             <rect
-              x="-200"
-              y="-200"
-              width="1400"
-              height="1400"
+              x="0"
+              y="0"
+              width={SVG_SIZE}
+              height={SVG_SIZE}
               fill="url(#ynz-barrel-metal)"
             />
             {riflingPaths.map((d, idx) => (
@@ -460,19 +506,19 @@ export default function GunbarrelScene({
                 key={idx}
                 d={d}
                 fill={idx % 2 === 0 ? "#fafafa" : "#27272a"}
-                opacity={idx % 2 === 0 ? 0.28 : 0.72}
+                opacity={idx % 2 === 0 ? 0.3 : 0.72}
               />
             ))}
           </g>
           {/* Crisp metallic inner rim */}
           <circle
-            cx="500"
-            cy="500"
-            r="112"
+            cx={SVG_HALF}
+            cy={SVG_HALF}
+            r={holeRadius}
             fill="none"
             stroke="#f4f4f5"
-            strokeWidth="3"
-            opacity="0.7"
+            strokeWidth="3.5"
+            opacity="0.75"
           />
         </svg>
 
