@@ -11,6 +11,7 @@ import {
   LuVolume2,
   LuVolumeX,
 } from "react-icons/lu";
+import { Magnetic } from "./Magnetic";
 
 function playClickSound(ctx: AudioContext) {
   if (ctx.state === "suspended") {
@@ -188,79 +189,89 @@ export default function Header() {
 
   return (
     <header className="relative z-10 flex items-center justify-between text-foreground">
-      <a
-        href="https://ynzstudio.vercel.app"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="ynz-link group relative inline-flex items-center gap-1.5 pb-1 text-base font-semibold tracking-tight text-foreground"
-      >
-        <LuInfinity
-          className="h-4 w-4 ynz-tire-spin transition-transform duration-200 ease-out"
-          strokeWidth={2.1}
-          aria-hidden="true"
-        />
-        <span className="relative">
-          ynzstudio
-          <HoverSwoosh />
-        </span>
-      </a>
+      <Magnetic intensity={0.3} range={72}>
+        <a
+          href="https://ynzstudio.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ynz-link group relative inline-flex items-center gap-1.5 pb-1 text-base font-semibold tracking-tight text-foreground"
+        >
+          <LuInfinity
+            className="h-4 w-4 ynz-tire-spin transition-transform duration-200 ease-out"
+            strokeWidth={2.1}
+            aria-hidden="true"
+          />
+          <span className="relative">
+            ynzstudio
+            <HoverSwoosh />
+          </span>
+        </a>
+      </Magnetic>
 
       <nav
         aria-label="Header controls"
         className="flex items-center gap-3.5 text-foreground sm:gap-4"
       >
-        <button
-          type="button"
-          aria-label="Search"
-          title="Search"
-          className={controlClass}
-        >
-          <LuSearch className={iconClass} strokeWidth={1.9} aria-hidden="true" />
-          <HoverSwoosh />
-        </button>
+        <Magnetic intensity={0.4} range={56}>
+          <button
+            type="button"
+            aria-label="Search"
+            title="Search"
+            className={controlClass}
+          >
+            <LuSearch className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+            <HoverSwoosh />
+          </button>
+        </Magnetic>
 
-        <button
-          type="button"
-          onClick={toggleMute}
-          aria-label={isMuted ? "Unmute" : "Mute"}
-          aria-pressed={isMuted}
-          title={isMuted ? "Unmute" : "Mute"}
-          className={controlClass}
-        >
-          {isMuted ? (
-            <LuVolumeX className={iconClass} strokeWidth={1.9} aria-hidden="true" />
-          ) : (
-            <LuVolume2 className={iconClass} strokeWidth={1.9} aria-hidden="true" />
-          )}
-          <HoverSwoosh />
-        </button>
+        <Magnetic intensity={0.4} range={56}>
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? "Unmute" : "Mute"}
+            aria-pressed={isMuted}
+            title={isMuted ? "Unmute" : "Mute"}
+            className={controlClass}
+          >
+            {isMuted ? (
+              <LuVolumeX className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+            ) : (
+              <LuVolume2 className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+            )}
+            <HoverSwoosh />
+          </button>
+        </Magnetic>
 
-        <button
-          type="button"
-          onClick={toggleDarkMode}
-          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          aria-pressed={isDark}
-          title={isDark ? "Light mode" : "Dark mode"}
-          className={controlClass}
-        >
-          {isDark ? (
-            <LuSun className={iconClass} strokeWidth={1.9} aria-hidden="true" />
-          ) : (
-            <LuMoon className={iconClass} strokeWidth={1.9} aria-hidden="true" />
-          )}
-          <HoverSwoosh />
-        </button>
+        <Magnetic intensity={0.4} range={56}>
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={isDark}
+            title={isDark ? "Light mode" : "Dark mode"}
+            className={controlClass}
+          >
+            {isDark ? (
+              <LuSun className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+            ) : (
+              <LuMoon className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+            )}
+            <HoverSwoosh />
+          </button>
+        </Magnetic>
 
-        <button
-          type="button"
-          onClick={() => window.print()}
-          aria-label="Print"
-          title="Print"
-          className={controlClass}
-        >
-          <LuPrinter className={iconClass} strokeWidth={1.9} aria-hidden="true" />
-          <HoverSwoosh />
-        </button>
+        <Magnetic intensity={0.4} range={56}>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            aria-label="Print"
+            title="Print"
+            className={controlClass}
+          >
+            <LuPrinter className={iconClass} strokeWidth={1.9} aria-hidden="true" />
+            <HoverSwoosh />
+          </button>
+        </Magnetic>
       </nav>
     </header>
   );

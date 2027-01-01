@@ -3,6 +3,7 @@ import { LuArrowUpRight } from "react-icons/lu";
 import GitHubContributions from "./components/GitHubContributions";
 import GradientASCII from "./components/GradientASCII";
 import Header from "./components/Header";
+import { Magnetic } from "./components/Magnetic";
 import NeonName from "./components/NeonName";
 import ProfileAvatar from "./components/ProfileAvatar";
 import RotatingRole from "./components/RotatingRole";
@@ -88,12 +89,18 @@ export default function Home() {
       <section className="relative z-10 mx-auto mt-20 max-w-2xl pb-32 sm:mt-32 sm:pb-28 lg:mt-36">
         <div className="flex items-center gap-3.5 sm:gap-5">
           <div className="relative shrink-0">
-            <a
-              href="mailto:mkaifm728@gmail.com"
-              className="ynz-link font-handwritten absolute -top-6 -left-[112px] hidden -rotate-12 whitespace-nowrap text-[22px] font-semibold tracking-wide text-neutral-500 transition-colors hover:text-foreground lg:block dark:text-neutral-400 dark:hover:text-white"
+            <Magnetic
+              intensity={0.35}
+              range={80}
+              className="absolute -top-6 -left-[112px] hidden lg:block"
             >
-              HIRE ME
-            </a>
+              <a
+                href="mailto:mkaifm728@gmail.com"
+                className="ynz-link font-handwritten inline-block -rotate-12 whitespace-nowrap text-[22px] font-semibold tracking-wide text-neutral-500 transition-colors hover:text-foreground dark:text-neutral-400 dark:hover:text-white"
+              >
+                HIRE ME
+              </a>
+            </Magnetic>
 
             <Image
               src="/loop-arrow.png"
@@ -183,48 +190,49 @@ export default function Home() {
 
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-6">
             {SOCIAL_LINKS.map(({ label, href, icon: Icon, iconClass, accent }) => (
-              <a
-                key={label}
-                href={href}
-                target={
-                  href.startsWith("http") || href.endsWith(".pdf")
-                    ? "_blank"
-                    : undefined
-                }
-                rel={
-                  href.startsWith("http") || href.endsWith(".pdf")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                className="ynz-link group relative inline-flex items-center gap-2 pb-1 text-sm font-medium text-neutral-700 transition-colors duration-200 hover:text-foreground dark:text-neutral-300 dark:hover:text-white"
-              >
-                <Icon
-                  className={`${iconClass} ynz-tire-spin transition-transform duration-200 ease-out`}
-                />
-                <span className="relative">
-                  {label}
-                  <svg
-                    className="ynz-swoosh pointer-events-none absolute -bottom-1.5 left-0 h-2 w-full overflow-visible"
-                    style={{ color: accent }}
-                    viewBox="0 0 120 12"
-                    fill="none"
-                    preserveAspectRatio="none"
+              <Magnetic key={label} intensity={0.32} range={80}>
+                <a
+                  href={href}
+                  target={
+                    href.startsWith("http") || href.endsWith(".pdf")
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel={
+                    href.startsWith("http") || href.endsWith(".pdf")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="ynz-link group relative inline-flex items-center gap-2 pb-1 text-sm font-medium text-neutral-700 transition-colors duration-200 hover:text-foreground dark:text-neutral-300 dark:hover:text-white"
+                >
+                  <Icon
+                    className={`${iconClass} ynz-tire-spin transition-transform duration-200 ease-out`}
+                  />
+                  <span className="relative">
+                    {label}
+                    <svg
+                      className="ynz-swoosh pointer-events-none absolute -bottom-1.5 left-0 h-2 w-full overflow-visible"
+                      style={{ color: accent }}
+                      viewBox="0 0 120 12"
+                      fill="none"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 8.5C36 2 84 2 118 7.5"
+                        pathLength={100}
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <LuArrowUpRight
+                    className="h-3.5 w-3.5 opacity-60 transition-all duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                     aria-hidden="true"
-                  >
-                    <path
-                      d="M2 8.5C36 2 84 2 118 7.5"
-                      pathLength={100}
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-                <LuArrowUpRight
-                  className="h-3.5 w-3.5 opacity-60 transition-all duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-              </a>
+                  />
+                </a>
+              </Magnetic>
             ))}
           </div>
         </div>
