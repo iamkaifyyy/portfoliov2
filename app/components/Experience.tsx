@@ -8,11 +8,11 @@ type Entry = {
 };
 
 const EXPERIENCES: Entry[] = [
-  { role: "ML/GenAI Intern", org: "Amigo India", note: "Current" },
+  { role: "AI Engineer", org: "Amigo India", note: "Jul 2026 – Aug 2026" },
   { role: "SDE Intern", org: "RevLabz Solutions", note: "Previously" },
   { role: "Technical Head", org: "SMS Lucknow" },
   { role: "Blockchain Ambassador", org: "Stellar India", note: "Lucknow DAO" },
-  { role: "Founder", org: "Onewave Studio" },
+  { role: "Growth Engineer", org: "ynzstudio" },
 ];
 
 const EDUCATION: Entry[] = [

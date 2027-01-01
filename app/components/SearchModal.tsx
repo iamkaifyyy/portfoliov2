@@ -107,7 +107,7 @@ const BASE_ITEMS: SearchItem[] = [
     title: "Experience",
     zh: "經歷",
     subtitle: "Internships, leadership & studio",
-    keywords: "experience work internships amigo revlabz sms lucknow stellar dao onewave studio",
+    keywords: "experience work internships amigo revlabz sms lucknow stellar dao growth engineer ynzstudio",
     icon: LuBriefcase,
     action: { type: "section", sectionId: "experience" },
   },

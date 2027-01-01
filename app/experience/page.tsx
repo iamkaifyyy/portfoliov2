@@ -22,10 +22,10 @@ type TimelineEntry = {
 
 const EXPERIENCE_DETAILS: TimelineEntry[] = [
   {
-    role: "ML/GenAI Intern",
+    role: "AI Engineer",
     org: "Amigo India",
     location: "India",
-    status: "Current",
+    status: "Jul 2026 – Aug 2026",
     highlights: [
       "Engineering applied machine learning and generative AI workflows integrating LLM APIs into production-ready Python and FastAPI backend services.",
       "Designing structured prompt pipelines, API orchestration layers, and scalable asynchronous processing patterns using Redis and BullMQ.",
@@ -79,12 +79,12 @@ const EXPERIENCE_DETAILS: TimelineEntry[] = [
     keywords: ["Stellar", "Web3", "Solana", "EVM", "Smart Contracts", "DAO"],
   },
   {
-    role: "Founder & Full-Stack Engineer",
-    org: "Onewave Studio",
+    role: "Growth Engineer",
+    org: "ynzstudio",
     location: "Independent",
     status: "Ongoing",
     highlights: [
-      "Leading end-to-end product architecture, UI/UX engineering, backend APIs, and Vercel/Render deployments for independent web, AI, and Web3 software products.",
+      "Driving growth engineering, end-to-end product architecture, UI/UX engineering, backend APIs, and Vercel/Render deployments for web, AI, and Web3 products at ynzstudio.",
       "Shipping full-lifecycle builds using Next.js, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Supabase, MongoDB, and Docker.",
       "Managing continuous integration (GitHub Actions), automated typechecking/linting, performance optimization, and responsive design systems.",
     ],
