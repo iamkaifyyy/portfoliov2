@@ -100,8 +100,14 @@ export default function Projects() {
   return (
     <section aria-label="Projects" className="mt-10">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-serif text-2xl font-normal tracking-tight text-foreground">
-          Projects
+        <h2 className="inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">
+          <span>Projects</span>
+          <span
+            lang="zh-HK"
+            className="text-[0.78em] text-[#e11d48] dark:text-[#ff4d79]"
+          >
+            項目
+          </span>
         </h2>
         <a
           href="https://github.com/iamkaifyyy?tab=repositories"

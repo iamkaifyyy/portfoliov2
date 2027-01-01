@@ -124,8 +124,14 @@ export default function GitHubContributions() {
     <section aria-label="GitHub contributions" className="mt-10">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex items-baseline gap-2">
-          <h2 className="font-serif text-2xl font-normal tracking-tight text-foreground">
-            GitHub activity
+          <h2 className="inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">
+            <span>GitHub activity</span>
+            <span
+              lang="zh-HK"
+              className="text-[0.78em] text-[#e11d48] dark:text-[#ff4d79]"
+            >
+              動態
+            </span>
           </h2>
           <a
             href="https://www.github.com/iamkaifyyy"

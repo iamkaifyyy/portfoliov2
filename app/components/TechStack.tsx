@@ -55,6 +55,7 @@ type StackItem = {
 
 type StackGroup = {
   title: string;
+  zhTitle: string;
   icon: IconComponent;
   items: StackItem[];
 };
@@ -62,6 +63,7 @@ type StackGroup = {
 const STACK_GROUPS: StackGroup[] = [
   {
     title: "Languages",
+    zhTitle: "程式語言",
     icon: LuTerminal,
     items: [
       {
@@ -99,6 +101,7 @@ const STACK_GROUPS: StackGroup[] = [
   },
   {
     title: "Frontend",
+    zhTitle: "前端",
     icon: LuLayers,
     items: [
       {
@@ -127,6 +130,7 @@ const STACK_GROUPS: StackGroup[] = [
   },
   {
     title: "Backend",
+    zhTitle: "後端",
     icon: LuCpu,
     items: [
       {
@@ -164,6 +168,7 @@ const STACK_GROUPS: StackGroup[] = [
   },
   {
     title: "Web3 & Databases",
+    zhTitle: "數據庫",
     icon: LuDatabase,
     items: [
       {
@@ -201,6 +206,7 @@ const STACK_GROUPS: StackGroup[] = [
   },
   {
     title: "DevOps & Tools",
+    zhTitle: "工具",
     icon: LuWrench,
     items: [
       { name: "Docker", icon: SiDocker, color: "text-[#2496ED]" },
@@ -229,15 +235,27 @@ const STACK_GROUPS: StackGroup[] = [
 export default function TechStack() {
   return (
     <section aria-label="Stacks" className="mt-8">
-      <h2 className="mb-6 font-serif text-2xl font-normal tracking-tight text-foreground">
-        Stacks
+      <h2 className="mb-6 inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">
+        <span>Stacks</span>
+        <span
+          lang="zh-HK"
+          className="text-[0.78em] text-[#e11d48] dark:text-[#ff4d79]"
+        >
+          技術棧
+        </span>
       </h2>
 
       <div className="space-y-6">
-        {STACK_GROUPS.map(({ title, icon: Icon, items }) => (
+        {STACK_GROUPS.map(({ title, zhTitle, icon: Icon, items }) => (
           <div key={title}>
             <h3 className="inline-flex items-center gap-2 font-sans text-[15px] font-medium tracking-tight text-foreground">
               <span>{title}</span>
+              <span
+                lang="zh-HK"
+                className="text-[13px] font-normal text-[#e11d48] dark:text-[#ff4d79]"
+              >
+                {zhTitle}
+              </span>
               <Icon
                 className="h-4 w-4 text-neutral-400 dark:text-neutral-500"
                 strokeWidth={1.75}
