@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, Instrument_Serif, Inter } from "next/font/google";
+import "lenis/dist/lenis.css";
+import { LenisProvider } from "./components/LenisProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${instrumentSerif.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className={`${inter.className} min-h-full flex flex-col bg-background text-foreground`}>
-        {children}
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );
