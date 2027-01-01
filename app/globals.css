@@ -165,72 +165,160 @@ html.dark .ynz-neon-hover:hover {
 }
 
 .ynz-ascii-arch {
-  mask-image: radial-gradient(
-    ellipse 88% 100% at 50% 0%,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.82) 42%,
-    rgba(0, 0, 0, 0.4) 72%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 88% 100% at 50% 0%,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.82) 42%,
-    rgba(0, 0, 0, 0.4) 72%,
-    transparent 100%
-  );
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 55%,
+      rgba(0, 0, 0, 0.28) 82%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.16) 0%,
+      rgba(0, 0, 0, 0.22) 20%,
+      rgba(0, 0, 0, 1) 42%,
+      rgba(0, 0, 0, 1) 58%,
+      rgba(0, 0, 0, 0.22) 80%,
+      rgba(0, 0, 0, 0.16) 100%
+    );
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 55%,
+      rgba(0, 0, 0, 0.28) 82%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.16) 0%,
+      rgba(0, 0, 0, 0.22) 20%,
+      rgba(0, 0, 0, 1) 42%,
+      rgba(0, 0, 0, 1) 58%,
+      rgba(0, 0, 0, 0.22) 80%,
+      rgba(0, 0, 0, 0.16) 100%
+    );
+  -webkit-mask-composite: source-in;
 }
 
 .ynz-dither-arch-bottom {
-  mask-image: radial-gradient(
-    ellipse 88% 100% at 50% 100%,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.82) 42%,
-    rgba(0, 0, 0, 0.4) 72%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 88% 100% at 50% 100%,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.82) 42%,
-    rgba(0, 0, 0, 0.4) 72%,
-    transparent 100%
-  );
+  mask-image:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 55%,
+      rgba(0, 0, 0, 0.28) 82%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.16) 0%,
+      rgba(0, 0, 0, 0.22) 20%,
+      rgba(0, 0, 0, 1) 42%,
+      rgba(0, 0, 0, 1) 58%,
+      rgba(0, 0, 0, 0.22) 80%,
+      rgba(0, 0, 0, 0.16) 100%
+    );
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 55%,
+      rgba(0, 0, 0, 0.28) 82%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.16) 0%,
+      rgba(0, 0, 0, 0.22) 20%,
+      rgba(0, 0, 0, 1) 42%,
+      rgba(0, 0, 0, 1) 58%,
+      rgba(0, 0, 0, 0.22) 80%,
+      rgba(0, 0, 0, 0.16) 100%
+    );
+  -webkit-mask-composite: source-in;
 }
 
 @media (min-width: 640px) {
   .ynz-ascii-arch {
-    mask-image: radial-gradient(
-      ellipse 56% 100% at 50% 0%,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0.82) 42%,
-      rgba(0, 0, 0, 0.4) 72%,
-      transparent 100%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 56% 100% at 50% 0%,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0.82) 42%,
-      rgba(0, 0, 0, 0.4) 72%,
-      transparent 100%
-    );
+    mask-image:
+      linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 55%,
+        rgba(0, 0, 0, 0.28) 82%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(0, 0, 0, 0.22) 24%,
+        rgba(0, 0, 0, 1) 40%,
+        rgba(0, 0, 0, 1) 60%,
+        rgba(0, 0, 0, 0.22) 76%,
+        rgba(0, 0, 0, 0.14) 100%
+      );
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 55%,
+        rgba(0, 0, 0, 0.28) 82%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(0, 0, 0, 0.22) 24%,
+        rgba(0, 0, 0, 1) 40%,
+        rgba(0, 0, 0, 1) 60%,
+        rgba(0, 0, 0, 0.22) 76%,
+        rgba(0, 0, 0, 0.14) 100%
+      );
+    -webkit-mask-composite: source-in;
   }
 
   .ynz-dither-arch-bottom {
-    mask-image: radial-gradient(
-      ellipse 56% 100% at 50% 100%,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0.82) 42%,
-      rgba(0, 0, 0, 0.4) 72%,
-      transparent 100%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 56% 100% at 50% 100%,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0.82) 42%,
-      rgba(0, 0, 0, 0.4) 72%,
-      transparent 100%
-    );
+    mask-image:
+      linear-gradient(
+        to top,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 55%,
+        rgba(0, 0, 0, 0.28) 82%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(0, 0, 0, 0.22) 24%,
+        rgba(0, 0, 0, 1) 40%,
+        rgba(0, 0, 0, 1) 60%,
+        rgba(0, 0, 0, 0.22) 76%,
+        rgba(0, 0, 0, 0.14) 100%
+      );
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(
+        to top,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.85) 55%,
+        rgba(0, 0, 0, 0.28) 82%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(0, 0, 0, 0.22) 24%,
+        rgba(0, 0, 0, 1) 40%,
+        rgba(0, 0, 0, 1) 60%,
+        rgba(0, 0, 0, 0.22) 76%,
+        rgba(0, 0, 0, 0.14) 100%
+      );
+    -webkit-mask-composite: source-in;
   }
 }
 

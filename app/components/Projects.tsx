@@ -6,7 +6,7 @@ import { ALL_PROJECTS, FEATURED_PROJECTS } from "./projects-data";
 
 export default function Projects() {
   return (
-    <section aria-label="Projects" className="mt-10">
+    <section id="projects" aria-label="Projects" className="mt-10 scroll-mt-20">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">
           <span>Projects</span>

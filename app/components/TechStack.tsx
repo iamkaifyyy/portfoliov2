@@ -235,7 +235,7 @@ const STACK_GROUPS: StackGroup[] = [
 
 export default function TechStack() {
   return (
-    <section aria-label="Stacks" className="mt-8">
+    <section id="stacks" aria-label="Stacks" className="mt-8 scroll-mt-20">
       <h2 className="mb-6 inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">
         <span>Stacks</span>
         <span

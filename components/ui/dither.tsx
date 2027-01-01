@@ -95,8 +95,8 @@ export function Dither({
   pattern = "horizon",
   colors = ["#c4b5fd", "#7c3aed", "#4c1d95"],
   className = "",
-  dotSize = 3,
-  gap = 1.5,
+  dotSize = 3.5,
+  gap = 1,
   speed = 0.6,
   flip = false,
 }: DitherProps) {
@@ -162,19 +162,16 @@ export function Dither({
 
           let intensity = 0;
           if (pattern === "horizon") {
-            // Curved horizon arc sweeping upward at the center with gentle drift
+            // Bold curved horizon arc sweeping across the band with gentle drift
             const wave =
               Math.sin(nx * Math.PI * 2.2 + timeSec * 0.7) * 0.03 +
               Math.cos(nx * Math.PI * 3.8 - timeSec * 0.45) * 0.015;
-            const arch = 1 - Math.pow(dx * 1.45, 2) * 0.62;
-            const horizonLine = 0.08 + arch * 0.24 + wave;
-            const t = (ny - horizonLine) / Math.max(0.18, 1 - horizonLine);
+            const arch = 1 - Math.pow(dx * 1.4, 2) * 0.55;
+            const horizonLine = 0.02 + arch * 0.14 + wave;
+            const t = (ny - horizonLine) / Math.max(0.2, 1 - horizonLine);
             const clamped = Math.max(0, Math.min(1, t));
-            // Smooth curve so dots feather cleanly out into the background
-            intensity = Math.pow(clamped, 1.55);
-            // Soft horizontal vignette so sides still reach the edge subtly
-            const edgeFade = 1 - Math.pow(Math.abs(dx) * 1.9, 2.8) * 0.28;
-            intensity *= Math.max(0, edgeFade);
+            // Fuller density curve so the ordered Bayer dots read bold and rich
+            intensity = Math.pow(clamped, 0.92);
           } else if (pattern === "radial") {
             const dist = Math.hypot(dx * 1.6, ny - 0.5) * 1.35;
             const pulse = Math.sin(timeSec * 0.9) * 0.04;
@@ -192,10 +189,10 @@ export function Dither({
 
           if (intensity <= threshold) continue;
 
-          // Crisp, high-visibility dot alpha ramping smoothly near threshold
-          const colorT = Math.min(1, Math.max(0, (intensity - 0.1) / 0.9));
+          // True solid ordered-dither dots so colors render at full opacity
+          const colorT = Math.min(1, Math.max(0, intensity));
           const [r, g, b] = samplePalette(palette, colorT);
-          const alpha = Math.min(1, 0.58 + intensity * 0.42);
+          const alpha = Math.min(1, 0.85 + intensity * 0.15);
 
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
           ctx.fillRect(col * step, py, dotSize, dotSize);

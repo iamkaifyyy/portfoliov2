@@ -1,6 +1,8 @@
 import { Dither } from "@/components/ui/dither";
 import Image from "next/image";
 import { LuArrowUpRight } from "react-icons/lu";
+import AskAI from "./components/AskAI";
+import Experience from "./components/Experience";
 import GitHubContributions from "./components/GitHubContributions";
 import Header from "./components/Header";
 import { Magnetic } from "./components/Magnetic";
@@ -75,7 +77,10 @@ export default function Home() {
 
       <Header />
 
-      <section className="relative z-10 mx-auto mt-20 max-w-2xl pb-32 sm:mt-32 sm:pb-28 lg:mt-36">
+      <section
+        id="about"
+        className="relative z-10 mx-auto mt-20 max-w-2xl scroll-mt-20 pb-32 sm:mt-32 sm:pb-28 lg:mt-36"
+      >
         <div className="flex items-center gap-3.5 sm:gap-5">
           <div className="relative shrink-0">
             <Magnetic
@@ -168,7 +173,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-10">
+        <div id="socials" className="mt-10 scroll-mt-20">
           <p className="text-[15px] text-neutral-600 dark:text-neutral-400">
             My{" "}
             <strong className="font-semibold text-foreground">
@@ -226,17 +231,25 @@ export default function Home() {
           </div>
         </div>
 
-        <hr className="mt-12 border-neutral-200 sm:mt-16 dark:border-neutral-800" />
+        <hr className="mt-12 border-black/15 sm:mt-16 dark:border-white/30" />
 
         <GitHubContributions />
 
-        <hr className="mt-12 border-neutral-200 sm:mt-16 dark:border-neutral-800" />
+        <hr className="mt-12 border-black/15 sm:mt-16 dark:border-white/30" />
 
         <Projects />
 
-        <hr className="mt-8 border-neutral-200 dark:border-neutral-800" />
+        <hr className="mt-8 border-black/15 dark:border-white/30" />
 
         <TechStack />
+
+        <hr className="mt-10 border-black/15 dark:border-white/30" />
+
+        <Experience />
+
+        <hr className="mt-10 border-black/15 dark:border-white/30" />
+
+        <AskAI />
       </section>
 
       <div className="ynz-dither-arch-bottom pointer-events-none absolute inset-x-0 bottom-0 h-[160px] overflow-hidden sm:h-[210px]">

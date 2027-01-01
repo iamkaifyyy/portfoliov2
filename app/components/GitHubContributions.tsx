@@ -121,7 +121,11 @@ export default function GitHubContributions() {
   }, [data]);
 
   return (
-    <section aria-label="GitHub contributions" className="mt-10">
+    <section
+      id="github"
+      aria-label="GitHub contributions"
+      className="mt-10 scroll-mt-20"
+    >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex items-baseline gap-2">
           <h2 className="inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">

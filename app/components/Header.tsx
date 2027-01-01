@@ -12,6 +12,7 @@ import {
   LuVolumeX,
 } from "react-icons/lu";
 import { Magnetic } from "./Magnetic";
+import SearchModal from "./SearchModal";
 
 function playClickSound(ctx: AudioContext) {
   if (ctx.state === "suspended") {
@@ -84,8 +85,30 @@ function HoverSwoosh() {
 export default function Header() {
   const [isMuted, setIsMuted] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const isMutedRef = useRef(isMuted);
   const audioCtxRef = useRef<AudioContext | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isTyping =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.isContentEditable;
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      } else if (!isTyping && event.key === "/" && !isSearchOpen) {
+        event.preventDefault();
+        setIsSearchOpen(true);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isSearchOpen]);
 
   useEffect(() => {
     isMutedRef.current = isMuted;
@@ -215,8 +238,9 @@ export default function Header() {
         <Magnetic intensity={0.4} range={56}>
           <button
             type="button"
-            aria-label="Search"
-            title="Search"
+            onClick={() => setIsSearchOpen(true)}
+            aria-label="Search (⌘K)"
+            title="Search (⌘K)"
             className={controlClass}
           >
             <LuSearch className={iconClass} strokeWidth={1.9} aria-hidden="true" />
@@ -273,6 +297,11 @@ export default function Header() {
           </button>
         </Magnetic>
       </nav>
+
+      <SearchModal
+        open={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
     </header>
   );
 }

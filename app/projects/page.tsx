@@ -63,7 +63,7 @@ export default function ProjectsPage() {
           </p>
         </div>
 
-        <hr className="mt-8 border-neutral-200 dark:border-neutral-800" />
+        <hr className="mt-8 border-black/15 dark:border-white/30" />
 
         <div className="mt-8">
           <h2 className="mb-4 inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">
@@ -82,7 +82,7 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <hr className="mt-10 border-neutral-200 dark:border-neutral-800" />
+        <hr className="mt-10 border-black/15 dark:border-white/30" />
 
         <div className="mt-8">
           <h2 className="mb-4 inline-flex items-baseline gap-2 font-serif text-2xl font-normal tracking-tight text-foreground">
