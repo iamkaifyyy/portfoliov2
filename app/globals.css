@@ -221,3 +221,68 @@ html.dark .ynz-neon {
     animation: none;
   }
 }
+
+@keyframes ynz-lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ynz-lightbox-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ynz-lightbox-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ynz-lightbox-pop-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+}
+
+.ynz-lightbox-backdrop-in {
+  animation: ynz-lightbox-fade-in 0.24s ease-out both;
+}
+
+.ynz-lightbox-backdrop-out {
+  animation: ynz-lightbox-fade-out 0.22s ease-in both;
+}
+
+.ynz-lightbox-zoom-in {
+  animation: ynz-lightbox-pop-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ynz-lightbox-zoom-out {
+  animation: ynz-lightbox-pop-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ynz-lightbox-backdrop-in,
+  .ynz-lightbox-backdrop-out,
+  .ynz-lightbox-zoom-in,
+  .ynz-lightbox-zoom-out {
+    animation: none;
+  }
+}

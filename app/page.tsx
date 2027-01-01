@@ -4,6 +4,7 @@ import GitHubContributions from "./components/GitHubContributions";
 import GradientASCII from "./components/GradientASCII";
 import Header from "./components/Header";
 import NeonName from "./components/NeonName";
+import ProfileAvatar from "./components/ProfileAvatar";
 import RotatingRole from "./components/RotatingRole";
 import SecretAgentSprite from "./components/SecretAgentSprite";
 import {
@@ -103,37 +104,7 @@ export default function Home() {
               className="pointer-events-none absolute top-1/2 -left-[66px] hidden h-14 w-14 -translate-y-[38%] rotate-[12deg] scale-x-[-1] select-none opacity-65 lg:block dark:invert"
             />
 
-            <div
-              tabIndex={0}
-              role="img"
-              aria-label="Kaify profile photo — hover or tap to flip"
-              className="ynz-flip-card ynz-link h-20 w-20 shrink-0 [perspective:1000px] focus-visible:outline-none sm:h-[104px] sm:w-[104px]"
-            >
-              <div className="ynz-flip-inner">
-                <div className="ynz-flip-face overflow-hidden rounded-2xl border-2 border-black bg-neutral-100 dark:bg-neutral-900">
-                  <Image
-                    src="/avatar.jpg"
-                    alt="Kaify"
-                    fill
-                    priority
-                    sizes="(min-width: 640px) 104px, 80px"
-                    className="object-cover object-[center_45%]"
-                  />
-                </div>
-
-                {/* Swap /avatar-back.jpg for /avatar-back.gif once you place the animated .gif in public/ */}
-                <div className="ynz-flip-face ynz-flip-back overflow-hidden rounded-2xl border-2 border-black bg-neutral-100 dark:bg-neutral-900">
-                  <Image
-                    src="/avatar-back.jpg"
-                    alt="Kaify hover artwork"
-                    fill
-                    unoptimized
-                    sizes="(min-width: 640px) 104px, 80px"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
+            <ProfileAvatar />
           </div>
 
           <div className="min-w-0 flex-1">
