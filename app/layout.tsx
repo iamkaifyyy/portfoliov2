@@ -22,7 +22,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "ynzstudio",
+  title: "Kaify Dev",
   description: "Portfolio",
 };
 

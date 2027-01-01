@@ -16,6 +16,7 @@ import {
   ResumeLogo,
   XLogo,
 } from "./components/SocialIcons";
+import TechStack from "./components/TechStack";
 import VisitorCount from "./components/VisitorCount";
 
 const SOCIAL_LINKS = [
@@ -245,6 +246,10 @@ export default function Home() {
         <hr className="mt-12 border-neutral-200 sm:mt-16 dark:border-neutral-800" />
 
         <Projects />
+
+        <hr className="mt-8 border-neutral-200 dark:border-neutral-800" />
+
+        <TechStack />
       </section>
 
       <SecretAgentSprite />
