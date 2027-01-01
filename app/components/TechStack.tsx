@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { type ComponentType } from "react";
 import {
   LuBadgeCheck,
@@ -239,20 +240,38 @@ export default function TechStack() {
         <span>Stacks</span>
         <span
           lang="zh-HK"
-          className="text-[0.78em] text-[#e11d48] dark:text-[#ff4d79]"
+          className="ynz-neon-hover cursor-default text-[0.78em]"
         >
           技術棧
         </span>
       </h2>
 
-      <div className="space-y-6">
+      <div className="relative space-y-6">
+        <span
+          aria-hidden="true"
+          className="font-handwritten pointer-events-none absolute -top-9 -right-[142px] hidden rotate-[8deg] select-none text-center text-2xl leading-[1.02] font-semibold tracking-wide text-neutral-500 lg:block xl:-right-[162px] xl:text-[28px] dark:text-neutral-400"
+        >
+          tech stack
+          <br />
+          i&apos;ve learned
+        </span>
+
+        <Image
+          src="/loop-arrow.png"
+          alt=""
+          width={76}
+          height={76}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 -right-[74px] hidden h-[68px] w-[68px] rotate-[12deg] select-none opacity-65 lg:block xl:-right-[84px] xl:h-[76px] xl:w-[76px] dark:invert"
+        />
+
         {STACK_GROUPS.map(({ title, zhTitle, icon: Icon, items }) => (
           <div key={title}>
             <h3 className="inline-flex items-center gap-2 font-sans text-[15px] font-medium tracking-tight text-foreground">
               <span>{title}</span>
               <span
                 lang="zh-HK"
-                className="text-[13px] font-normal text-[#e11d48] dark:text-[#ff4d79]"
+                className="ynz-neon-hover cursor-default text-[13px] font-normal"
               >
                 {zhTitle}
               </span>

@@ -1,7 +1,7 @@
+import { Dither } from "@/components/ui/dither";
 import Image from "next/image";
 import { LuArrowUpRight } from "react-icons/lu";
 import GitHubContributions from "./components/GitHubContributions";
-import GradientASCII from "./components/GradientASCII";
 import Header from "./components/Header";
 import { Magnetic } from "./components/Magnetic";
 import NeonName from "./components/NeonName";
@@ -60,29 +60,16 @@ const SOCIAL_LINKS = [
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-background px-4 py-5 text-foreground sm:p-6">
-      <div className="ynz-ascii-arch pointer-events-none absolute inset-x-0 top-0 h-[125px] sm:h-[165px]">
-        <GradientASCII
-          colors={["#1e3fd8", "#38bdf8", "#a5d8ff", "#f6f8ff"]}
-          shape="horizon"
-          characters=" =+xX0S8#@"
-          cellSize={18}
-          density={0.8}
-          glyphOpacity={0.65}
-          glow={0.2}
-          depthOfField={0}
-          flicker={0.2}
-          softness={0.5}
-          scale={1}
-          flow={0.5}
-          speed={1}
-          gradientOpacity={0.68}
-          grain={0.08}
-          variation={0}
-          mouseInteraction
-          scrambleRadius={0.1}
-          clickEffect="wave"
-          intro
-          lightMode={false}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[145px] overflow-hidden sm:h-[185px]">
+        <Dither
+          pattern="horizon"
+          flip
+          colors={[
+            "var(--dither-low)",
+            "var(--dither-mid)",
+            "var(--dither-high)",
+          ]}
+          className="[--dither-high:#4c1d95] [--dither-low:#c4b5fd] [--dither-mid:#7c3aed] opacity-75 dark:opacity-90 dark:[--dither-high:#ede9fe] dark:[--dither-low:#2e1065] dark:[--dither-mid:#8b5cf6]"
         />
       </div>
 
@@ -251,6 +238,18 @@ export default function Home() {
 
         <TechStack />
       </section>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[160px] overflow-hidden sm:h-[210px]">
+        <Dither
+          pattern="horizon"
+          colors={[
+            "var(--dither-low)",
+            "var(--dither-mid)",
+            "var(--dither-high)",
+          ]}
+          className="[--dither-high:#4c1d95] [--dither-low:#c4b5fd] [--dither-mid:#7c3aed] opacity-75 dark:opacity-90 dark:[--dither-high:#ede9fe] dark:[--dither-low:#2e1065] dark:[--dither-mid:#8b5cf6]"
+        />
+      </div>
 
       <SecretAgentSprite />
     </main>

@@ -128,7 +128,7 @@ export default function GitHubContributions() {
             <span>GitHub activity</span>
             <span
               lang="zh-HK"
-              className="text-[0.78em] text-[#e11d48] dark:text-[#ff4d79]"
+              className="ynz-neon-hover cursor-default text-[0.78em]"
             >
               動態
             </span>
