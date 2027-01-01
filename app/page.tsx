@@ -6,6 +6,7 @@ import Header from "./components/Header";
 import { Magnetic } from "./components/Magnetic";
 import NeonName from "./components/NeonName";
 import ProfileAvatar from "./components/ProfileAvatar";
+import Projects from "./components/Projects";
 import RotatingRole from "./components/RotatingRole";
 import SecretAgentSprite from "./components/SecretAgentSprite";
 import {
@@ -240,6 +241,10 @@ export default function Home() {
         <hr className="mt-12 border-neutral-200 sm:mt-16 dark:border-neutral-800" />
 
         <GitHubContributions />
+
+        <hr className="mt-12 border-neutral-200 sm:mt-16 dark:border-neutral-800" />
+
+        <Projects />
       </section>
 
       <SecretAgentSprite />
