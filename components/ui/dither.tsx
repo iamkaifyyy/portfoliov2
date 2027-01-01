@@ -95,8 +95,8 @@ export function Dither({
   pattern = "horizon",
   colors = ["#c4b5fd", "#7c3aed", "#4c1d95"],
   className = "",
-  dotSize = 2.5,
-  gap = 2,
+  dotSize = 3,
+  gap = 1.5,
   speed = 0.6,
   flip = false,
 }: DitherProps) {
@@ -192,10 +192,10 @@ export function Dither({
 
           if (intensity <= threshold) continue;
 
-          // Subtle alpha ramp near threshold for crisp yet airy dot distribution
-          const colorT = Math.min(1, Math.max(0, (intensity - 0.12) / 0.88));
+          // Crisp, high-visibility dot alpha ramping smoothly near threshold
+          const colorT = Math.min(1, Math.max(0, (intensity - 0.1) / 0.9));
           const [r, g, b] = samplePalette(palette, colorT);
-          const alpha = Math.min(1, 0.38 + intensity * 0.62);
+          const alpha = Math.min(1, 0.58 + intensity * 0.42);
 
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
           ctx.fillRect(col * step, py, dotSize, dotSize);

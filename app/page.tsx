@@ -60,7 +60,7 @@ const SOCIAL_LINKS = [
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-background px-4 py-5 text-foreground sm:p-6">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[145px] overflow-hidden sm:h-[185px]">
+      <div className="ynz-ascii-arch pointer-events-none absolute inset-x-0 top-0 h-[145px] overflow-hidden sm:h-[185px]">
         <Dither
           pattern="horizon"
           flip
@@ -69,7 +69,7 @@ export default function Home() {
             "var(--dither-mid)",
             "var(--dither-high)",
           ]}
-          className="[--dither-high:#4c1d95] [--dither-low:#c4b5fd] [--dither-mid:#7c3aed] opacity-75 dark:opacity-90 dark:[--dither-high:#ede9fe] dark:[--dither-low:#2e1065] dark:[--dither-mid:#8b5cf6]"
+          className="[--dither-high:#4c1d95] [--dither-low:#c4b5fd] [--dither-mid:#7c3aed] opacity-100 dark:[--dither-high:#ede9fe] dark:[--dither-low:#2e1065] dark:[--dither-mid:#8b5cf6]"
         />
       </div>
 
@@ -239,7 +239,7 @@ export default function Home() {
         <TechStack />
       </section>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[160px] overflow-hidden sm:h-[210px]">
+      <div className="ynz-dither-arch-bottom pointer-events-none absolute inset-x-0 bottom-0 h-[160px] overflow-hidden sm:h-[210px]">
         <Dither
           pattern="horizon"
           colors={[
@@ -247,7 +247,7 @@ export default function Home() {
             "var(--dither-mid)",
             "var(--dither-high)",
           ]}
-          className="[--dither-high:#4c1d95] [--dither-low:#c4b5fd] [--dither-mid:#7c3aed] opacity-75 dark:opacity-90 dark:[--dither-high:#ede9fe] dark:[--dither-low:#2e1065] dark:[--dither-mid:#8b5cf6]"
+          className="[--dither-high:#4c1d95] [--dither-low:#c4b5fd] [--dither-mid:#7c3aed] opacity-100 dark:[--dither-high:#ede9fe] dark:[--dither-low:#2e1065] dark:[--dither-mid:#8b5cf6]"
         />
       </div>
 

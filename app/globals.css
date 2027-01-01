@@ -167,16 +167,33 @@ html.dark .ynz-neon-hover:hover {
 .ynz-ascii-arch {
   mask-image: radial-gradient(
     ellipse 88% 100% at 50% 0%,
-    rgba(0, 0, 0, 0.68) 0%,
-    rgba(0, 0, 0, 0.55) 32%,
-    rgba(0, 0, 0, 0.3) 64%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.82) 42%,
+    rgba(0, 0, 0, 0.4) 72%,
     transparent 100%
   );
   -webkit-mask-image: radial-gradient(
     ellipse 88% 100% at 50% 0%,
-    rgba(0, 0, 0, 0.68) 0%,
-    rgba(0, 0, 0, 0.55) 32%,
-    rgba(0, 0, 0, 0.3) 64%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.82) 42%,
+    rgba(0, 0, 0, 0.4) 72%,
+    transparent 100%
+  );
+}
+
+.ynz-dither-arch-bottom {
+  mask-image: radial-gradient(
+    ellipse 88% 100% at 50% 100%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.82) 42%,
+    rgba(0, 0, 0, 0.4) 72%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 100% at 50% 100%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.82) 42%,
+    rgba(0, 0, 0, 0.4) 72%,
     transparent 100%
   );
 }
@@ -184,17 +201,34 @@ html.dark .ynz-neon-hover:hover {
 @media (min-width: 640px) {
   .ynz-ascii-arch {
     mask-image: radial-gradient(
-      ellipse 52% 100% at 50% 0%,
-      rgba(0, 0, 0, 0.68) 0%,
-      rgba(0, 0, 0, 0.55) 32%,
-      rgba(0, 0, 0, 0.3) 64%,
+      ellipse 56% 100% at 50% 0%,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.82) 42%,
+      rgba(0, 0, 0, 0.4) 72%,
       transparent 100%
     );
     -webkit-mask-image: radial-gradient(
-      ellipse 52% 100% at 50% 0%,
-      rgba(0, 0, 0, 0.68) 0%,
-      rgba(0, 0, 0, 0.55) 32%,
-      rgba(0, 0, 0, 0.3) 64%,
+      ellipse 56% 100% at 50% 0%,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.82) 42%,
+      rgba(0, 0, 0, 0.4) 72%,
+      transparent 100%
+    );
+  }
+
+  .ynz-dither-arch-bottom {
+    mask-image: radial-gradient(
+      ellipse 56% 100% at 50% 100%,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.82) 42%,
+      rgba(0, 0, 0, 0.4) 72%,
+      transparent 100%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 56% 100% at 50% 100%,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.82) 42%,
+      rgba(0, 0, 0, 0.4) 72%,
       transparent 100%
     );
   }
